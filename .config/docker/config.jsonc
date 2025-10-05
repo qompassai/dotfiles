@@ -1,0 +1,21 @@
+{
+	"auths": {
+		"ghcr.io": {
+			"auth": "***REMOVED***"
+		},
+		"https://index.docker.io/v1/": {
+			"auth": "***REMOVED***"
+		},
+		"https://index.docker.io/v1/access-token": {
+			"auth": "***REMOVED***"
+		},
+		"https://index.docker.io/v1/refresh-token": {
+			"auth": "***REMOVED***"
+		}
+	},
+	"plugins": {
+		"compose": {
+			"build": "bake"
+		}
+	}
+}
