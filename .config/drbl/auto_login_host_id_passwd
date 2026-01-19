@@ -1,8 +1,0 @@
-# /qompassai/dotfiles/.config/drbl/auto_login_host_id_passwd.conf
-# Qompass AI DRBL Auto Login Host ID Config
-# Copyright (C) 2025 Qompass AI, All rights reserved
-####################################################
-host-01 autouser-01 "$(pass show PASTE-YOUR-DRBL-AUTO-LOGIN-PASSWORD-HERE"
-host-02 autouser-01 "$(pass show PASTE-YOUR-DRBL-AUTO-LOGIN-PASSWORD-HERE"
-cust-host-03  "$(pass show PASTE-YOUR-DRBL-AUTO-LOGIN-PASSWORD-HERE"
-
