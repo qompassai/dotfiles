@@ -49,7 +49,7 @@ Diver config (`.config/nvim` submodule) and at `$XDG_DATA_HOME/nvim/skills`.
 | [aur-malware-scan](./skills/aur-malware-scan) | Incident-response scan for the June 2026 atomic-lockfile AUR supply-chain attack |
 | [frontend-design](./skills/frontend-design) | Distinctive visual design for HTML report briefs, review packs, and rose.nvim UI surfaces |
 | [hyprland-session](./skills/hyprland-session) | Hyprland session ops: wake monitors after sleep, reload with quickshell bar, layout toggle |
-| [internal-comms](./skills/internal-comms) | Internal communications for Qompass AI in Matt's plain, evidence-based voice (3P updates) |
+| [internal-comms](./skills/internal-comms) | Internal communications for Qompass AI in Owner's plain, evidence-based voice (3P updates) |
 | [mcp-builder](./skills/mcp-builder) | Build and harden MCP servers and clients for the Neovim-first stack |
 | [rosenpass-pqc-vpn](./skills/rosenpass-pqc-vpn) | Post-quantum-secure WireGuard tunnels via Rosenpass key exchange |
 | [skill-creator](./skills/skill-creator) | Guides creation, modification, and improvement of Agent Skills for Neovim-centered workflows |
@@ -58,7 +58,7 @@ Diver config (`.config/nvim` submodule) and at `$XDG_DATA_HOME/nvim/skills`.
 
 ## Neovim Skills (A–Z)
 
-Neovim-specific Agent Skills, installed at `$XDG_DATA_HOME/nvim/skills`. These require Matt's
+Neovim-specific Agent Skills, installed at `$XDG_DATA_HOME/nvim/skills`. These require Owner's
 Diver Neovim config (its Lua modules, `lsp/` configs, DAP adapters, and `:Sf*` commands) —
 see the root README's Agent Skills section for the full write-up.
 

@@ -1,6 +1,6 @@
 # Current Work — dotfiles
 
-Matt's dotfiles (qompassai/dotfiles). XDG base-directory layout.
+Owner's dotfiles (qompassai/dotfiles). XDG base-directory layout.
 
 ## Active (2026-10-04)
 
@@ -12,6 +12,6 @@ Matt's dotfiles (qompassai/dotfiles). XDG base-directory layout.
 
 ## Standing rules
 
-- Commit/push once WIP is resolved (per Matt's direction).
+- Commit/push once WIP is resolved (per Owner's direction).
 - Salesforce skills (salesforce-trailblazer, apex-dev) shipped here.
 - Trailhead has NO public completion API (org-side only).
