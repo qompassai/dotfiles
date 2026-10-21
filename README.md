@@ -121,7 +121,7 @@ nix develop --command "$USER_SHELL"
 <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
 
 <div align="center">
-  <p>Matthew A. Porter<br>
+  <p>Owner<br>
   Former Intelligence Officer<br>
   Educator & Learner<br>
   DeepTech Founder & CEO</p>
@@ -129,7 +129,7 @@ nix develop --command "$USER_SHELL"
 
 <h3>Agent Skills</h3>
   <p>
-    Reusable agent playbooks (<code>SKILL.md</code>) that teach an AI agent how to work a domain with Matt's
+    Reusable agent playbooks (<code>SKILL.md</code>) that teach an AI agent how to work a domain with Owner's
     real, verified toolchain. General skills live at
     <a href="./.local/share/skills"><code>.local/share/skills</code></a> (<code>$XDG_DATA_HOME/skills</code>,
     documented in <a href="./.local/share/README.md"><code>.local/share/README.md</code></a>); Neovim-specific
@@ -219,7 +219,7 @@ nix develop --command "$USER_SHELL"
 <h3>Professional Profiles</h3>
   <p>
     <a href="https://www.linkedin.com/in/matt-a-porter-103535224/">
-      <img src="https://img.shields.io/badge/LinkedIn-Matt--Porter-blue?style=flat-square&logo=linkedin" alt="Personal LinkedIn">
+      <img src="https://img.shields.io/badge/LinkedIn-Owner-blue?style=flat-square&logo=linkedin" alt="Personal LinkedIn">
     </a>
     <a href="https://www.linkedin.com/company/95058568/">
       <img src="https://img.shields.io/badge/LinkedIn-Qompass--AI-blue?style=flat-square&logo=linkedin" alt="Startup LinkedIn">
