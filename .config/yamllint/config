@@ -1,0 +1,41 @@
+# /qompassa/dotfiles/.config/yamllint/config
+# Qompass AI Yamllint Config
+# Copyright (C) 2025 Qompass AI, All rights reserved
+####################################################
+# Twin: the repo-level ruleset in the Diver repo (.yamllint).
+# Shared values (line-length max, document-start) are kept
+# identical across the twins by Owner ruling 2026-11-29.
+extends: default
+rules:
+  indentation:
+    level: warning
+    indent-sequences: consistent
+    check-multi-line-strings: false
+  line-length:
+    max: 120
+    level: warning
+    allow-non-breakable-words: true
+    allow-non-breakable-inline-mappings: true
+  trailing-spaces: enable
+  document-start: disable
+  comments-indentation: enable
+  comments:
+    require-starting-space: true
+  key-duplicates: enable
+  key-ordering: disable
+  truthy:
+    allowed-values: ['true', 'false', 'yes', 'no', 'on', 'off']
+    check-keys: false
+    level: warning
+  empty-lines:
+    max: 3
+    level: warning
+  new-lines:
+    type: unix
+
+ignore: |
+  **/node_modules/**
+  **/.git/**
+  **/build/**
+  **/dist/**
+
