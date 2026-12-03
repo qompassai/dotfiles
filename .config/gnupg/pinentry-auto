@@ -1,0 +1,26 @@
+#!/bin/sh
+# pinentry-auto (Pax, 2026-10-29; GUI branch repaired 2026-11-24):
+# graphical prompt in a GUI session, plain-tty prompt in a terminal
+# (SSH / Termux). pinentry-curses failed over Termux SSH with
+# "Inappropriate ioctl for device"; pinentry-tty does plain /dev/tty
+# I/O and is the terminal branch now. gpg-agent forwards the client
+# DISPLAY / WAYLAND_DISPLAY.
+# Repair note (2026-11-24): the wayprompt package was removed from
+# primo on 2026-11-11, leaving the GUI branch exec'ing a missing
+# binary. pinentry-hypr 0.1.0-1 was tried next and is itself broken
+# (QQmlApplicationEngine: qrc:/PinentryHypr/Main.qml missing — the
+# agent gets EOF). The branch now walks: wayprompt if it ever
+# returns, then pinentry-qt, then pinentry-hypr as a last resort.
+if [ -n "$WAYLAND_DISPLAY" ] || [ -n "$DISPLAY" ]; then
+  if [ -x /usr/bin/pinentry-wayprompt ]; then
+    exec /usr/bin/pinentry-wayprompt "$@"
+  fi
+  if [ -x /usr/bin/pinentry-qt ]; then
+    exec /usr/bin/pinentry-qt "$@"
+  fi
+  exec /usr/bin/pinentry-hypr "$@"
+fi
+if [ -x /usr/bin/pinentry-tty ]; then
+  exec /usr/bin/pinentry-tty "$@"
+fi
+exec /usr/bin/pinentry-curses "$@"
