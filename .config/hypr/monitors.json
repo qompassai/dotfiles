@@ -1,0 +1,64 @@
+{
+  "workspaces": [
+    {
+      "name": "Default",
+      "monitors": {
+        "eDP-2": {
+          "resolution": "1920x1200",
+          "refresh_rate": 144.00101,
+          "scale": 1.0,
+          "rotation": 0,
+          "position_x": 6400,
+          "position_y": 0,
+          "is_primary": false
+        },
+        "desc:LG Electronics LG ULTRAGEAR 304MXYG8C258": {
+          "resolution": "2560x1440",
+          "refresh_rate": 143.933,
+          "scale": 1.0,
+          "rotation": 0,
+          "position_x": 0,
+          "position_y": 0,
+          "is_primary": false
+        },
+        "desc:LG Electronics LG HDR DQHD 0x0008986E": {
+          "resolution": "3840x1080",
+          "refresh_rate": 59.996,
+          "scale": 1.0,
+          "rotation": 0,
+          "position_x": 2560,
+          "position_y": 0,
+          "is_primary": true
+        },
+        "desc:LG Electronics LG ULTRAGEAR 302MXUN93406": {
+          "resolution": "2560x1440",
+          "refresh_rate": 143.933,
+          "scale": 1.0,
+          "rotation": 0,
+          "position_x": 8320,
+          "position_y": 0,
+          "is_primary": false
+        },
+        "desc:LG Electronics LG HDR DQHD": {
+          "resolution": "3840x1080",
+          "refresh_rate": 60.0,
+          "scale": 1.0,
+          "rotation": 0,
+          "position_x": 2560,
+          "position_y": 0,
+          "is_primary": true
+        },
+        "desc:LG Electronics LG ULTRAGEAR": {
+          "resolution": "2560x1440",
+          "refresh_rate": 143.933,
+          "scale": 1.0,
+          "rotation": 0,
+          "position_x": 8320,
+          "position_y": 0,
+          "is_primary": false
+        }
+      }
+    }
+  ],
+  "active_workspace": 0
+}

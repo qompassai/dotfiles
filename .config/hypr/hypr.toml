@@ -1,0 +1,11 @@
+# hypr.toml
+# Qompass AI - [ ]
+# Copyright (C) 2026 Qompass AI, All rights reserved
+# ----------------------------------------
+[selene]
+base = "lua51"
+lua_versions = ["lua54"]
+
+[hl]
+any = true
+
