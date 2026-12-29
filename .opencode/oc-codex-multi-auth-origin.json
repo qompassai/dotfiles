@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sightings": [
+    {
+      "name": "oc-codex-multi-auth",
+      "version": "6.25.2",
+      "root": "/home/phaedrus/.cache/opencode/npm/oc-codex-multi-auth@latest/1790638739939/node_modules/oc-codex-multi-auth",
+      "isLocalCheckout": false,
+      "firstSeen": "2026-09-28T23:39:01.768Z",
+      "lastSeen": "2026-09-29T01:12:55.363Z"
+    }
+  ]
+}

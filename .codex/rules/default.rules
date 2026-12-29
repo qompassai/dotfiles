@@ -1,0 +1,2 @@
+prefix_rule(pattern=["/home/phaedrus/.local/share/pax/heavy-broker/run_brokered.sh"], decision="allow")
+prefix_rule(pattern=["nvidia-smi"], decision="allow")

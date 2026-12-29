@@ -1,0 +1,362 @@
+# openshell-gateway.toml
+# Qompass AI - [ ]
+# Copyright (C) 2026 Qompass AI, All rights reserved
+# ----------------------------------------
+# OpenShell gateway configuration
+#
+# Active file: ~/.config/openshell/gateway.toml
+# Template (read-only, do not edit): /usr/share/openshell-gateway/gateway.toml.default
+# Env overrides (persist across upgrades): ~/.config/openshell/gateway.env
+#
+# Note: the database URL is NOT accepted in TOML. Set OPENSHELL_DB_URL in
+# gateway.env, or the gateway uses
+# sqlite:$XDG_STATE_HOME/openshell/gateway/openshell.db (WAL mode).
+#
+# Completed 2026-12-19: every documented field for this gateway's
+# configuration (schema v2, Podman driver, local package-managed install)
+# is set explicitly below. Owner values preserved verbatim; fields that
+# were absent are filled with their documented defaults (NVIDIA OpenShell
+# gateway configuration reference; cross-checked against the installed
+# openshell-gateway 0.1.12 binary and validated with
+# `openshell-gateway config preflight`). Fields whose documented state
+# is omission (opt-in feature tables, externally-managed certificate
+# paths, auto-detected sockets) are left unset and named in comments.
+
+[openshell]
+version = 2
+
+[openshell.gateway]
+# Operator-facing identity of this gateway installation.
+# Documented default: "openshell".
+name = "openshell"
+bind_address = "127.0.0.1:17670"
+# Documented default: "info".
+log_level = "info"
+# Database pool ceiling. Documented backend default for on-disk SQLite
+# is 5 (Postgres would be 10); this gateway uses the default SQLite DB.
+database_max_connections = 5
+# Postgres mutation lock pool ceiling; documented default 4.
+# SQLite has no lock pool and ignores this value.
+database_lock_max_connections = 4
+compute_driver = "podman"
+# Documented full-example value.
+ssh_session_ttl_secs = 3600
+# Image preparation / initial supervisor startup budget (seconds).
+# Documented full-example value; allowed range 1..86400.
+image_preparation_timeout_seconds = 1800
+# Documented default: "fail_closed".
+policy_validation_failure_mode = "fail_closed"
+# Documented default: "poll".
+config_delivery_mode = "poll"
+# Documented default: true.
+enable_loopback_service_http = true
+# Documented default: false.
+enable_websocket_tunnel = false
+# WARNING: disabling TLS leaves the gateway API with no authentication.
+# Keep bind_address on 127.0.0.1, or put a TLS-terminating reverse proxy
+# with its own authentication in front. Documented default: false.
+disable_tls = false
+# Gateway service auth / routing defaults (binary-documented defaults).
+enable_gateway_service_auth = false
+service_hostname_format = "readable"
+enable_gateway_service_routing = true
+# Fleet feature activations; all default off until deliberately enabled.
+enable_sandbox_updates = false
+enable_workspace_secrets = false
+enable_secret_reveal = false
+enable_secret_endpoint_updates = false
+# gRPC rate limit: disabled by default. Setting either value to 0 (or
+# omitting both) disables it; both must be positive to enable a limit.
+grpc_rate_limit_requests = 0
+grpc_rate_limit_window_seconds = 0
+# Provider-profile sources. Omission (the documented default) uses
+# imported profiles only, which is exactly this composition.
+provider_profile_sources = [
+  { type = "user" },
+]
+# Client TLS material bind-mounted into sandbox containers is supplied
+# automatically by package-managed local TLS (auto-generated on first
+# start under ~/.local/state/openshell/tls/). Set guest_tls_ca
+# explicitly only for externally-managed certificates. (Schema v2
+# removed the v1 guest_tls_cert / guest_tls_key fields.)
+# guest_tls_ca = "/home/phaedrus/.local/state/openshell/tls/ca.crt"
+
+# Externally-managed certificates (auto-generated paths used when unset).
+# Owner items: no documented default paths exist to fill in.
+# [openshell.gateway.tls]
+# cert_path = "/path/to/server/tls.crt"
+# client_ca_path = "/path/to/ca.crt"
+# key_path = "/path/to/server/tls.key"
+
+[openshell.gateway.auth]
+# Documented default: false. Leave false for shared/production gateways.
+allow_unauthenticated_users = false
+
+[openshell.gateway.mtls_auth]
+# `enabled` is deliberately left unset: it has no static default — it
+# defaults on when a client CA is configured without OIDC.
+# operator_enabled has a documented default of false (opt-in).
+operator_enabled = false
+
+[openshell.gateway.credential_storage]
+# Default key-encryption key location for the built-in encrypted
+# database credential store ($XDG_STATE_HOME based), made explicit.
+key_encryption_key_path = "/home/phaedrus/.local/state/openshell/gateway/credentials/key-encryption-key.bin"
+
+[openshell.drivers.podman]
+default_image = "nvcr.io/nvidia/base/ubuntu:24.04"
+health_check_interval_secs = 10
+image_pull_policy = "if_not_present"
+network_name = "openshell"
+sandbox_runtime_image = "ghcr.io/nvidia/openshell/sandbox:latest"
+stop_timeout_secs = 10
+supervisor_image = "ghcr.io/nvidia/openshell/supervisor:latest"
+# Caller-supplied template driver_config is disabled by default.
+allow_driver_config = false
+# Documented default: 2048 (explicit 0 is invalid).
+sandbox_pids_limit = 2048
+# Documented default: false (unsafe operator override).
+enable_bind_mounts = false
+# Documented platform default on native Linux: 127.0.0.1.
+host_gateway_ip = "127.0.0.1"
+# User namespace mode. Documented default: "auto"
+# (supported: auto, host, keep-id, no-map, private).
+userns = "auto"
+# socket_path is deliberately unset: the documented default is
+# auto-detection of the Podman socket. Pin it only to select a specific
+# Podman machine.
+# grpc_endpoint is deliberately unset: the driver-derived callback
+# (gateway loopback on Linux) is the documented default state.
+
+[openshell.drivers.podman.resource_admission]
+# External-resource label admission. Omitted settings use these
+# documented defaults; a supplied map replaces them and every entry
+# must match.
+enabled = true
+
+[openshell.drivers.podman.resource_admission.required_labels]
+"openshell.ai/sandbox-attachable" = "true"
+"openshell.ai/sandbox-attachable-workspace" = "${workspace}"
+
+# =====================================================================
+# UNUSED CONTAINER DRIVERS — REFERENCE ONLY, FULLY COMMENTED OUT
+# =====================================================================
+# Added 2026-12-19 (Owner ruling): the estate does not use containers
+# beyond this gateway's active Podman driver (compute_driver = "podman"
+# above, which stays live and untouched). The tables below document, in
+# place, the full documented field sets for the container drivers this
+# gateway does NOT use — kubernetes, docker, vm (MicroVM), and mxc
+# (Windows) — plus the kubernetes-secrets credential driver. Every line
+# is a TOML comment and therefore inert: nothing below is parsed as
+# configuration. Values shown are the documented defaults or documented
+# example values from the NVIDIA OpenShell gateway configuration
+# reference (Driver References), so enabling a driver later is a
+# mechanical uncomment-and-adjust act. Field source: docs, except
+# where a line says otherwise.
+#
+# Shared note: every compute driver also accepts allow_driver_config
+# and the resource_admission subtable (docs, External Resource
+# Admission); both are shown commented under each driver. The gateway
+# validates driver-specific fields only for the driver it selects, and
+# rejects unknown fields in the selected table.
+
+# ---------------------------------------------------------------------
+# Kubernetes driver — [openshell.drivers.kubernetes]
+# Sandboxes run as Pods in a cluster namespace. NOT IN USE.
+# ---------------------------------------------------------------------
+# [openshell.drivers.kubernetes]
+# Workspace isolation mode: "shared" | "managed" | "operator" (docs example).
+# workspace_mode = "shared"
+# Gateway identity used in managed-mode namespace naming. Defaults to the
+# gateway JWT gateway_id. Must be a DNS-1123 label. (docs example)
+# gateway_id = "openshell"
+# Sandbox namespace (docs example value; full example used "openshell").
+# namespace = "agents"
+# service_account_name = "openshell-sandbox"
+# default_image = "nvcr.io/nvidia/base/ubuntu:24.04"
+# image_pull_policy = "if_not_present"
+# image_pull_secrets = ["regcred"]
+# Defaults to the gateway version; override to pin a specific build. (docs)
+# sandbox_runtime_image = "ghcr.io/nvidia/openshell/sandbox:<version>"
+# sandbox_runtime_image_pull_policy = "if_not_present"
+# Defaults to the gateway version; override to pin a specific build. (docs)
+# supervisor_image = "ghcr.io/nvidia/openshell/supervisor:<version>"
+# supervisor_image_pull_policy = "if_not_present"
+# Corporate forward proxy for policy-approved TLS egress (docs example).
+# https_proxy = "http://proxy.corp.example:8080"
+# no_proxy = ".svc,.svc.cluster.local,10.96.0.0/12,10.244.0.0/16"
+# Proxy credentials Secret (name/key) in the sandbox namespace. (docs)
+# proxy_auth_secret_name = "corporate-proxy-auth"
+# proxy_auth_secret_key = "credentials"
+# Required with a credential Secret when the proxy URL is http://. (docs)
+# proxy_auth_allow_insecure = true
+# Last resort for hostname-filtering proxy ACLs. (docs)
+# proxy_connect_by_hostname = true
+# CA bundle for the corporate proxy, path on the gateway Pod. (docs)
+# proxy_ca_bundle = "/etc/openshell-tls/proxy-ca/ca.crt"
+# Required in raw TOML; Helm derives it from the gateway Service. (docs)
+# grpc_endpoint = "https://openshell-gateway.openshell.svc:8080"
+# ssh_socket_path = "/run/openshell/ssh.sock"
+# client_tls_secret_name = "openshell-client-tls"
+# host_gateway_ip = "10.0.0.1"
+# enable_user_namespaces = false
+# workspace_default_storage_size = "10Gi"
+# StorageClass for the workspace PVC; empty (default) = cluster default. (docs)
+# workspace_storage_class = "fast-ssd"
+# RuntimeClass when the request does not specify one; empty = cluster default. (docs)
+# default_runtime_class_name = "kata-containers"
+# Kubelet clamps projected tokens below 600 secs; driver caps at 86400. (docs)
+# sa_token_ttl_secs = 3600
+# SPIFFE Workload API socket for provider token grants. (docs)
+# provider_spiffe_workload_api_socket_path = "/spiffe-workload-api/spire-agent.sock"
+# Explicit sandbox UID/GID; unset = auto-detect (OpenShift SCC, else 1000). (docs)
+# sandbox_uid = 1500
+# sandbox_gid = 1500
+# Operator-mode namespace discovery; at least one required in operator mode. (docs)
+# operator_namespace_label = "openshell.ai/workspace=true"
+# operator_namespace_file = "/etc/openshell/workspace-namespaces.json"
+# Caller-supplied template driver_config; disabled by default. (docs)
+# allow_driver_config = false
+#
+# [openshell.drivers.kubernetes.managed_ssh_ingress]
+# enabled = true
+# gateway_namespace = "openshell"
+# gateway_pod_selector = { "app.kubernetes.io/name" = "openshell", "app.kubernetes.io/instance" = "openshell" }
+#
+# [openshell.drivers.kubernetes.sandbox_runtime]
+# TLS boundary listener port, reached only by the paired control pod. (docs)
+# boundary_port = 5500
+#
+# [openshell.drivers.kubernetes.resource_admission]
+# enabled = true
+#
+# [openshell.drivers.kubernetes.resource_admission.required_labels]
+# "openshell.ai/sandbox-attachable" = "true"
+# "openshell.ai/sandbox-attachable-workspace" = "${workspace}"
+
+# ---------------------------------------------------------------------
+# Docker driver — [openshell.drivers.docker]
+# Sandboxes run as containers on a local Docker daemon. NOT IN USE.
+# ---------------------------------------------------------------------
+# [openshell.drivers.docker]
+# socket_path = "/var/run/docker.sock"
+# default_image = "nvcr.io/nvidia/base/ubuntu:24.04"
+# Canonical values: always | if_not_present | never ("newer" is Podman-only). (docs)
+# image_pull_policy = "if_not_present"
+# Value assigned to the openshell.sandbox_namespace label. Legacy key
+# sandbox_namespace is rejected; use sandbox_label. (docs)
+# sandbox_label = "docker-dev"
+# Optional override; omitted = gateway primary loopback endpoint. (docs)
+# grpc_endpoint = "https://127.0.0.1:17670"
+# Workload-side runtime. Defaults to the gateway version. (docs)
+# sandbox_runtime_image = "ghcr.io/nvidia/openshell/sandbox:<version>"
+# Supervisor runtime. Defaults to the gateway version. (docs)
+# supervisor_image = "ghcr.io/nvidia/openshell/supervisor:<version>"
+# Unsafe operator override (host bind mounts). Documented default: false. (docs)
+# enable_bind_mounts = false
+# Omit to use OpenShell's 2048-process default. Explicit 0 is invalid. (docs)
+# sandbox_pids_limit = 2048
+# RuntimeDefault requires Docker to report AppArmor support;
+# Localhost/<name> requires an operator-loaded profile. (docs example)
+# app_armor_profile = "Unconfined"
+# Corporate TLS egress proxy (supervisor argv settings). (docs example)
+# https_proxy = "https://proxy.corp.example:8443"
+# no_proxy = ".svc.cluster.local,10.0.0.0/8"
+# Root-owned host file containing user:pass; an http:// proxy also
+# requires proxy_auth_allow_insecure = true. (docs)
+# proxy_auth_file = "/etc/openshell/secrets/proxy-auth"
+# Project a host Workload API socket into the supervisor. (docs)
+# provider_spiffe_workload_api_socket = "/run/spire/agent.sock"
+# Caller-supplied template driver_config; disabled by default. (docs)
+# allow_driver_config = false
+#
+# [openshell.drivers.docker.resource_admission]
+# enabled = true
+#
+# [openshell.drivers.docker.resource_admission.required_labels]
+# "openshell.ai/sandbox-attachable" = "true"
+# "openshell.ai/sandbox-attachable-workspace" = "${workspace}"
+
+# ---------------------------------------------------------------------
+# MicroVM driver — [openshell.drivers.vm]
+# Each sandbox runs in its own libkrun microVM. VM is never
+# auto-detected; it requires an explicit compute_driver entry. NOT IN USE.
+# ---------------------------------------------------------------------
+# [openshell.drivers.vm]
+# state_dir = "/var/lib/openshell/vm"
+# Where the gateway looks for the openshell-driver-vm subprocess. (docs)
+# driver_dir = "/usr/local/libexec/openshell"
+# default_image = "nvcr.io/nvidia/base/ubuntu:24.04"
+# Optional override; omitted = gateway derives
+# https://host.openshell.internal:<gateway-port>. (docs)
+# grpc_endpoint = "https://host.openshell.internal:17670"
+# Empty falls back only to default_image; both empty is rejected. (docs)
+# bootstrap_image = "nvcr.io/nvidia/base/ubuntu:24.04"
+# krun_log_level = 1
+# vcpus = 2
+# mem_mib = 2048
+# overlay_disk_mib = 4096
+# Resolved sandbox UID/GID for new rootfs entries; defaults to the
+# image's sandbox account, or 1000 when absent. (docs example)
+# sandbox_uid = 20001
+# sandbox_gid = 20001
+# Corporate forward proxy; semantics identical to the Podman driver. (docs)
+# https_proxy = "http://host.openshell.internal:8080"
+# no_proxy = "10.0.0.0/8,.internal.example"
+# proxy_auth_file = "/etc/openshell/secrets/proxy-auth"
+# An http:// proxy with proxy_auth_file requires this acknowledgement. (docs)
+# proxy_auth_allow_insecure = true
+# Last resort for hostname-filtering proxy ACLs. (docs)
+# proxy_connect_by_hostname = true
+# Gateway-host PEM bundle trusted for an https:// proxy. Requires https_proxy. (docs)
+# proxy_ca_bundle = "/etc/openshell/tls/proxy-ca.pem"
+# VM guests cannot mount a host Workload API Unix socket; TCP only,
+# with explicit exposure acknowledgement. (docs)
+# provider_spiffe_workload_api_tcp_endpoint = "tcp:192.0.2.10:8081"
+# provider_spiffe_allow_guest_tcp = true
+# Defaults to <state_dir>/rootfs-tar-staging. (docs)
+# rootfs_tar_staging_dir = "/var/lib/openshell/vm/rootfs-tar-staging"
+# Largest rootfs tar accepted, in bytes. Defaults to 10 GiB. (docs)
+# rootfs_tar_max_bytes = 10737418240
+# Caller-supplied template driver_config; disabled by default. (docs)
+# allow_driver_config = false
+#
+# [openshell.drivers.vm.resource_admission]
+# enabled = true
+#
+# [openshell.drivers.vm.resource_admission.required_labels]
+# "openshell.ai/sandbox-attachable" = "true"
+# "openshell.ai/sandbox-attachable-workspace" = "${workspace}"
+
+# ---------------------------------------------------------------------
+# MXC driver — [openshell.drivers.mxc]
+# Windows workloads through wxc-exec (Windows hosts only). NOT IN USE.
+# ---------------------------------------------------------------------
+# [openshell.drivers.mxc]
+# wxc_exec_path = "C:\\mxc-kit\\bin\\wxc-exec.exe"
+# backend = "process_container"
+# default_configuration_id = "composable"
+# pc_least_privilege = false
+# pc_capabilities = []
+# debug = false
+# Maps Windows Sandboxing ETW events into the OCSF stream.
+# Documented default: false (docs example shows true). (docs)
+# etw_audit = true
+# Caller-supplied template driver_config; disabled by default. (docs)
+# allow_driver_config = false
+#
+# [openshell.drivers.mxc.resource_admission]
+# enabled = true
+#
+# [openshell.drivers.mxc.resource_admission.required_labels]
+# "openshell.ai/sandbox-attachable" = "true"
+# "openshell.ai/sandbox-attachable-workspace" = "${workspace}"
+
+# ---------------------------------------------------------------------
+# Kubernetes Secrets credential driver
+# — [openshell.credential_drivers.kubernetes-secrets]
+# External provider-credential storage in Kubernetes Secrets; this
+# gateway uses the default encrypted database store instead. NOT IN USE.
+# ---------------------------------------------------------------------
+# [openshell.credential_drivers.kubernetes-secrets]
+# namespace = "openshell"

@@ -1,0 +1,446 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "live"
+model = "gpt-6-astra"
+model_reasoning_effort = "medium"
+
+[projects."/home/phaedrus/.GH/diver"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.config"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.GH/Qompass/Phlow"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.local/share/pax/repos/phlow"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.local/share/pax/codex-smoke-20261103/repo"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.local/share/pax/codex-fullaccess-smoke-20261103/repo"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.GH/Qompass/LightShow"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.local/share/pax/versemend-rehost"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.GH/NTRanch/torogao"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.GH/Qompass/lumen"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.GH/Qompass/niflheim"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-144"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.work/seats/promotions-20261207/ws1-scaffold"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.work/seats/promotions-20261207/ws3-retopo"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-141"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-140"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-138"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-137"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-136"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-147"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.local/share/dot"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-146"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-135"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-133"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-132"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.claude-mem/observer-sessions/-131"]
+trust_level = "trusted"
+
+[projects."/home/phaedrus/.local/share/pax/stopking-build-20261123"]
+trust_level = "trusted"
+
+[tui]
+screen_reader_detection_done = true
+
+[mcp_servers.theodolite]
+command = "/opt/theodolite/bin/theodolite"
+args = []
+
+[mcp_servers.theodolite.tools.diagnostics]
+approval_mode = "approve"
+
+[mcp_servers.bloch]
+command = "/opt/bloch/bin/bloch"
+args = ["serve", "--profile", "full"]
+cwd = "/home/phaedrus/.GH/Qompass/bloch"
+
+[mcp_servers.broadside]
+command = "/opt/broadside/bin/broadside-mcp"
+args = []
+
+[mcp_servers.eigenstyle]
+command = "/opt/eigenstyle/bin/eigenstyle"
+args = []
+
+[mcp_servers.fathom]
+command = "/opt/fathom/bin/fathom"
+args = ["serve", "--profile", "full"]
+
+[mcp_servers.lumen]
+command = "/opt/lumen/bin/lumen"
+args = ["--profile", "full"]
+
+[mcp_servers.lupin]
+command = "/opt/lupin/bin/lupin"
+args = []
+
+[mcp_servers.periscope]
+command = "/opt/periscope/bin/periscope"
+args = []
+
+[mcp_servers.phaedrus]
+command = "/opt/phaedrus/bin/phaedrus"
+args = []
+
+[mcp_servers.phlow]
+command = "/opt/phlow/bin/phlow"
+args = ["serve"]
+
+[mcp_servers.phlow.env]
+PHLOW_BLOCH_LEASES_FILE = "/home/phaedrus/.local/state/bloch/leases.txt"
+PHLOW_BLOCH_ROOTS = "/home/phaedrus/.GH/Qompass/99-1:/home/phaedrus/.GH/Qompass/Apple:/home/phaedrus/.GH/Qompass/Arch:/home/phaedrus/.GH/Qompass/Azimuth:/home/phaedrus/.GH/Qompass/Blobs:/home/phaedrus/.GH/Qompass/BlueTeam:/home/phaedrus/.GH/Qompass/C:/home/phaedrus/.GH/Qompass/C++:/home/phaedrus/.GH/Qompass/CSS:/home/phaedrus/.GH/Qompass/DNS:/home/phaedrus/.GH/Qompass/Diver:/home/phaedrus/.GH/Qompass/Docs:/home/phaedrus/.GH/Qompass/DotNET:/home/phaedrus/.GH/Qompass/Dotfiles:/home/phaedrus/.GH/Qompass/ECC:/home/phaedrus/.GH/Qompass/Einstein-GPT-for-Developers:/home/phaedrus/.GH/Qompass/Go:/home/phaedrus/.GH/Qompass/Haskell:/home/phaedrus/.GH/Qompass/HelpDesk:/home/phaedrus/.GH/Qompass/Html:/home/phaedrus/.GH/Qompass/Intel:/home/phaedrus/.GH/Qompass/Itchio:/home/phaedrus/.GH/Qompass/JS:/home/phaedrus/.GH/Qompass/JSON:/home/phaedrus/.GH/Qompass/Java:/home/phaedrus/.GH/Qompass/KO:/home/phaedrus/.GH/Qompass/Kotlin:/home/phaedrus/.GH/Qompass/Latex:/home/phaedrus/.GH/Qompass/License:/home/phaedrus/.GH/Qompass/LightShow:/home/phaedrus/.GH/Qompass/Lua:/home/phaedrus/.GH/Qompass/MariaDB:/home/phaedrus/.GH/Qompass/Markdown:/home/phaedrus/.GH/Qompass/Mojo:/home/phaedrus/.GH/Qompass/MySQL:/home/phaedrus/.GH/Qompass/NUR:/home/phaedrus/.GH/Qompass/Neomutt:/home/phaedrus/.GH/Qompass/Network:/home/phaedrus/.GH/Qompass/Nginx:/home/phaedrus/.GH/Qompass/NixOS:/home/phaedrus/.GH/Qompass/OpenChatCut:/home/phaedrus/.GH/Qompass/PHP:/home/phaedrus/.GH/Qompass/Python:/home/phaedrus/.GH/Qompass/QPG:/home/phaedrus/.GH/Qompass/Qernel:/home/phaedrus/.GH/Qompass/Qonfig:/home/phaedrus/.GH/Qompass/Radar:/home/phaedrus/.GH/Qompass/RedTeam:/home/phaedrus/.GH/Qompass/Rings:/home/phaedrus/.GH/Qompass/Rust:/home/phaedrus/.GH/Qompass/SVG:/home/phaedrus/.GH/Qompass/Salesforce:/home/phaedrus/.GH/Qompass/Scala:/home/phaedrus/.GH/Qompass/Shell:/home/phaedrus/.GH/Qompass/TKO:/home/phaedrus/.GH/Qompass/Templates:/home/phaedrus/.GH/Qompass/Tor:/home/phaedrus/.GH/Qompass/TuxType:/home/phaedrus/.GH/Qompass/Unreal:/home/phaedrus/.GH/Qompass/Vulkan:/home/phaedrus/.GH/Qompass/Wasm:/home/phaedrus/.GH/Qompass/YAML:/home/phaedrus/.GH/Qompass/Zig:/home/phaedrus/.GH/Qompass/adns:/home/phaedrus/.GH/Qompass/arete:/home/phaedrus/.GH/Qompass/assay:/home/phaedrus/.GH/Qompass/atelier:/home/phaedrus/.GH/Qompass/bacchetta:/home/phaedrus/.GH/Qompass/beacon:/home/phaedrus/.GH/Qompass/beckett:/home/phaedrus/.GH/Qompass/blaze-ts.nvim:/home/phaedrus/.GH/Qompass/blaze.nvim:/home/phaedrus/.GH/Qompass/blender-gate:/home/phaedrus/.GH/Qompass/bloch:/home/phaedrus/.GH/Qompass/brightwork:/home/phaedrus/.GH/Qompass/broadside:/home/phaedrus/.GH/Qompass/buccaneer:/home/phaedrus/.GH/Qompass/bunker:/home/phaedrus/.GH/Qompass/bunker-artifact-wt:/home/phaedrus/.GH/Qompass/bunker-followons:/home/phaedrus/.GH/Qompass/bunker-signing-tranche:/home/phaedrus/.GH/Qompass/canon-lock:/home/phaedrus/.GH/Qompass/cartone:/home/phaedrus/.GH/Qompass/current:/home/phaedrus/.GH/Qompass/demo-repository:/home/phaedrus/.GH/Qompass/donate:/home/phaedrus/.GH/Qompass/eigenstyle:/home/phaedrus/.GH/Qompass/fathom:/home/phaedrus/.GH/Qompass/fieldsnek:/home/phaedrus/.GH/Qompass/ghost:/home/phaedrus/.GH/Qompass/glass:/home/phaedrus/.GH/Qompass/gunsmith:/home/phaedrus/.GH/Qompass/hackerone:/home/phaedrus/.GH/Qompass/hearth:/home/phaedrus/.GH/Qompass/hyperframes:/home/phaedrus/.GH/Qompass/hyprlua:/home/phaedrus/.GH/Qompass/itchpack:/home/phaedrus/.GH/Qompass/k8s:/home/phaedrus/.GH/Qompass/kintsugi:/home/phaedrus/.GH/Qompass/koka:/home/phaedrus/.GH/Qompass/license:/home/phaedrus/.GH/Qompass/linux:/home/phaedrus/.GH/Qompass/luamake:/home/phaedrus/.GH/Qompass/luarocks:/home/phaedrus/.GH/Qompass/lumen:/home/phaedrus/.GH/Qompass/lumen-pen3:/home/phaedrus/.GH/Qompass/lupin:/home/phaedrus/.GH/Qompass/maglia:/home/phaedrus/.GH/Qompass/majorana:/home/phaedrus/.GH/Qompass/mariadb:/home/phaedrus/.GH/Qompass/meister:/home/phaedrus/.GH/Qompass/moonwalk:/home/phaedrus/.GH/Qompass/mysql:/home/phaedrus/.GH/Qompass/neomutt:/home/phaedrus/.GH/Qompass/nginx:/home/phaedrus/.GH/Qompass/niflheim:/home/phaedrus/.GH/Qompass/nix:/home/phaedrus/.GH/Qompass/nur-packages:/home/phaedrus/.GH/Qompass/nuxtjs:/home/phaedrus/.GH/Qompass/nvdriver:/home/phaedrus/.GH/Qompass/ontrack:/home/phaedrus/.GH/Qompass/overrule:/home/phaedrus/.GH/Qompass/periscope:/home/phaedrus/.GH/Qompass/phaedrus:/home/phaedrus/.GH/Qompass/phlow:/home/phaedrus/.GH/Qompass/pratique:/home/phaedrus/.GH/Qompass/progress:/home/phaedrus/.GH/Qompass/pub_template:/home/phaedrus/.GH/Qompass/qai-github-mirror:/home/phaedrus/.GH/Qompass/qjp:/home/phaedrus/.GH/Qompass/qluv:/home/phaedrus/.GH/Qompass/qompass-hold:/home/phaedrus/.GH/Qompass/qompass.ai:/home/phaedrus/.GH/Qompass/qompass.ai-fn3d:/home/phaedrus/.GH/Qompass/qompassai.github.io:/home/phaedrus/.GH/Qompass/qudaz:/home/phaedrus/.GH/Qompass/qudit:/home/phaedrus/.GH/Qompass/qxet:/home/phaedrus/.GH/Qompass/qxet-capdoc-20261211:/home/phaedrus/.GH/Qompass/r4r:/home/phaedrus/.GH/Qompass/rose:/home/phaedrus/.GH/Qompass/rose-fit-tune:/home/phaedrus/.GH/Qompass/rose-ops-console:/home/phaedrus/.GH/Qompass/rose.nvim:/home/phaedrus/.GH/Qompass/roseui:/home/phaedrus/.GH/Qompass/schisma:/home/phaedrus/.GH/Qompass/school:/home/phaedrus/.GH/Qompass/scip:/home/phaedrus/.GH/Qompass/seahawk:/home/phaedrus/.GH/Qompass/sf-mcp:/home/phaedrus/.GH/Qompass/sherpadoc:/home/phaedrus/.GH/Qompass/sherpats:/home/phaedrus/.GH/Qompass/signet:/home/phaedrus/.GH/Qompass/sincera:/home/phaedrus/.GH/Qompass/sinfonia:/home/phaedrus/.GH/Qompass/slipway:/home/phaedrus/.GH/Qompass/smolrose.nvim:/home/phaedrus/.GH/Qompass/soundings:/home/phaedrus/.GH/Qompass/spina:/home/phaedrus/.GH/Qompass/sprite-tools:/home/phaedrus/.GH/Qompass/tackle:/home/phaedrus/.GH/Qompass/tessitura:/home/phaedrus/.GH/Qompass/theodolite:/home/phaedrus/.GH/Qompass/turbo:/home/phaedrus/.GH/Qompass/twilight:/home/phaedrus/.GH/Qompass/verse-ls:/home/phaedrus/.GH/Qompass/versemend:/home/phaedrus/.GH/Qompass/volta:/home/phaedrus/.GH/Qompass/vongola:/home/phaedrus/.GH/Qompass/vulkan:/home/phaedrus/.GH/Qompass/wannier:/home/phaedrus/.GH/Qompass/wannier-flake-wt:/home/phaedrus/.GH/Qompass/weft:/home/phaedrus/.GH/NTRanch/Hands-On:/home/phaedrus/.GH/NTRanch/MoonDeep:/home/phaedrus/.GH/NTRanch/NTRanch:/home/phaedrus/.GH/NTRanch/Strobe:/home/phaedrus/.GH/NTRanch/ache:/home/phaedrus/.GH/NTRanch/ache-g5:/home/phaedrus/.GH/NTRanch/adult-audio-research-20261026:/home/phaedrus/.GH/NTRanch/afterhours:/home/phaedrus/.GH/NTRanch/apostate:/home/phaedrus/.GH/NTRanch/ardor:/home/phaedrus/.GH/NTRanch/bespoke:/home/phaedrus/.GH/NTRanch/blushline:/home/phaedrus/.GH/NTRanch/boudoir:/home/phaedrus/.GH/NTRanch/boudoir-flake-wt:/home/phaedrus/.GH/NTRanch/boudoir-g2:/home/phaedrus/.GH/NTRanch/boudoir-g3:/home/phaedrus/.GH/NTRanch/boudoir-g4:/home/phaedrus/.GH/NTRanch/build:/home/phaedrus/.GH/NTRanch/by-heart:/home/phaedrus/.GH/NTRanch/creamery:/home/phaedrus/.GH/NTRanch/crescendo:/home/phaedrus/.GH/NTRanch/desperado:/home/phaedrus/.GH/NTRanch/desperado-artfix-wt:/home/phaedrus/.GH/NTRanch/desperado-canon-wt:/home/phaedrus/.GH/NTRanch/desperado-midnight:/home/phaedrus/.GH/NTRanch/duenna:/home/phaedrus/.GH/NTRanch/exposure:/home/phaedrus/.GH/NTRanch/fathom:/home/phaedrus/.GH/NTRanch/game_templates:/home/phaedrus/.GH/NTRanch/handfast:/home/phaedrus/.GH/NTRanch/hypno-rhythm:/home/phaedrus/.GH/NTRanch/hypnosis-card:/home/phaedrus/.GH/NTRanch/hypnosis2:/home/phaedrus/.GH/NTRanch/idle-hands:/home/phaedrus/.GH/NTRanch/kotama:/home/phaedrus/.GH/NTRanch/listening-room:/home/phaedrus/.GH/NTRanch/magic-coin:/home/phaedrus/.GH/NTRanch/mesmer:/home/phaedrus/.GH/NTRanch/milk-factory:/home/phaedrus/.GH/NTRanch/milkmaid:/home/phaedrus/.GH/NTRanch/mind-fall:/home/phaedrus/.GH/NTRanch/modification-app:/home/phaedrus/.GH/NTRanch/neemu:/home/phaedrus/.GH/NTRanch/netorare:/home/phaedrus/.GH/NTRanch/niflheim:/home/phaedrus/.GH/NTRanch/night-school:/home/phaedrus/.GH/NTRanch/ntr-corpus:/home/phaedrus/.GH/NTRanch/ntr-corpus-registry:/home/phaedrus/.GH/NTRanch/page-templates:/home/phaedrus/.GH/NTRanch/phorge:/home/phaedrus/.GH/NTRanch/quartermaster:/home/phaedrus/.GH/NTRanch/redlight:/home/phaedrus/.GH/NTRanch/roseford:/home/phaedrus/.GH/NTRanch/second-wave:/home/phaedrus/.GH/NTRanch/standard-issue:/home/phaedrus/.GH/NTRanch/time-stop:/home/phaedrus/.GH/NTRanch/torogao:/home/phaedrus/.GH/NTRanch/torogao-land:/home/phaedrus/.GH/NTRanch/torogao-pen3:/home/phaedrus/.GH/NTRanch/torogao-pen3rev:/home/phaedrus/.GH/NTRanch/torogao-scene3d-20261211:/home/phaedrus/.GH/NTRanch/torori:/home/phaedrus/.GH/NTRanch/torori-diet-wt:/home/phaedrus/.GH/NTRanch/torori-landing-20261211-wt:/home/phaedrus/.GH/NTRanch/trancefall:/home/phaedrus/.GH/NTRanch/versemend:/home/phaedrus/.GH/NTRanch/where-she-asks-to-fall:/home/phaedrus/.GH/NTRanch/withheld:/home/phaedrus/.local/share/bloch/lane-records"
+
+[mcp_servers.seahawk]
+command = "/opt/seahawk/bin/seahawk"
+args = ["--profile", "full"]
+
+[mcp_servers.slipway]
+command = "/opt/slipway/bin/slipway"
+args = ["--config", "/home/phaedrus/.config/slipway/config.toml"]
+
+[mcp_servers.vongola]
+command = "/opt/vongola/bin/vongola-mcp"
+args = []
+
+[mcp_servers.node_repl]
+args = []
+command = "/usr/lib/chatgpt/resources/cua_node/bin/node_repl"
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = "/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/usr/lib/chatgpt/resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/home/phaedrus/.codex:/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
+CODEX_HOME = "/home/phaedrus/.codex"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1209.41427"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/phaedrus/.codex/plugins/cache/openai-bundled/browser/26.1209.41427/scripts/browser-service.mjs"}'
+CODEX_CLI_PATH = "/usr/lib/chatgpt/resources/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+
+[mcp_servers.ache]
+command = "/opt/ache/bin/ache"
+
+[mcp_servers.ardor]
+command = "/opt/ardor/bin/ardor"
+
+[mcp_servers.neemu]
+command = "/opt/neemu/bin/neemu"
+args = ["--profile", "full"]
+
+[mcp_servers.nvidia-cuda-docs]
+url = "https://api.copilot.nsight.ngc.nvidia.com/mcp/cuda-docs"
+
+[mcp_servers.torogao]
+command = "/opt/torogao/bin/torogao"
+args = ["mcp"]
+
+[mcp_servers.torori]
+command = "/opt/torori/bin/torori"
+args = [
+    "--profile",
+    "full",
+]
+
+[marketplaces.claude-mem-local]
+source_type = "git"
+source = "https://github.com/thedotmack/claude-mem.git"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/home/phaedrus/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/home/phaedrus/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."claude-mem@claude-mem-local"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[desktop]
+external-agent-import-sync-item-types = "all"
+external-agent-import-sync-enabled = true
+conversationDetailMode = "STEPS_PROSE"
+ambient-suggestions-enabled = true
+appearanceTheme = "dark"
+agent-usage-reset-enabled = true
+keepRemoteControlAwakeWhilePluggedIn = true
+worktree-upstream-refresh-mode = "best-effort"
+preventSleepWhileRunning = true
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#3a83f7"
+accentSource = "chatgpt"
+contrast = 79
+ink = "#ffffff"
+opaqueWindows = false
+surface = "#181818"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#40c977"
+diffRemoved = "#fa423e"
+skill = "#ad7bf9"
+
+[sandbox_workspace_write]
+network_access = true
+
+[features]
+memories = true
+
+[memories]
+generate_memories = true
+use_memories = true
+
+# --- Fleet MCP servers generated 2026-12-13 by lane codex-fleet-config-20261213 ---
+# Sources: gunsmith fleet_census, the server.json roll, Diver's declared set,
+# and the fleet agent cards. Existing entries above are the Owner's and were
+# not modified. HOLD and non-MCP members are accounted in the lane record,
+# not here.
+[mcp_servers.bacchetta]
+command = "/opt/bacchetta/bin/bacchetta"
+args = []
+enabled = true
+[mcp_servers.bespoke]
+command = "/opt/bespoke/bin/bespoke"
+args = ["serve"]
+enabled = true
+
+[mcp_servers.seahawk-blender]
+command = "/opt/seahawk/bin/seahawk"
+args = ["--profile", "blender,stdio"]
+enabled = true
+
+[mcp_servers.boudoir]
+command = "/opt/boudoir/bin/boudoir"
+args = []
+enabled = true
+
+[mcp_servers.buccaneer]
+command = "/opt/buccaneer/bin/hackerone-mcp"
+args = []
+enabled = true
+
+[mcp_servers.cartone]
+command = "/opt/cartone/bin/cartone"
+args = []
+enabled = true
+
+[mcp_servers.duenna]
+command = "/opt/duenna/bin/duenna"
+args = []
+enabled = true
+
+[mcp_servers.ghost]
+command = "/opt/ghost/bin/ghostd"
+args = ["--serve"]
+enabled = true
+
+# glass-face: installed at /opt/glass/bin/glass-face (landed 2026-12-14).
+[mcp_servers.glass-face]
+command = "/opt/glass/bin/glass-face"
+args = ["mcp"]
+enabled = true
+
+[mcp_servers.gunsmith]
+command = "/opt/gunsmith/bin/gunsmith"
+args = []
+enabled = true
+
+[mcp_servers.itchpack]
+command = "/opt/itchpack/bin/itchpack-mcp"
+args = []
+enabled = true
+
+[mcp_servers.maglia]
+command = "/opt/maglia/bin/maglia-mcp"
+args = []
+enabled = true
+
+[mcp_servers.meister]
+command = "/opt/meister/bin/meister"
+args = []
+enabled = true
+[mcp_servers.netorare]
+command = "/opt/netorare/bin/netorare"
+args = []
+enabled = true
+
+[mcp_servers.ontrack]
+command = "/opt/ontrack/bin/ontrack-mcp"
+args = []
+enabled = true
+
+[mcp_servers.qonfig]
+command = "/opt/qonfig/bin/qonfig"
+args = ["serve"]
+enabled = true
+
+[mcp_servers.qudit]
+command = "/opt/qudit/bin/qudit-mcp"
+args = []
+enabled = true
+
+[mcp_servers.qxet]
+command = "/opt/qxet/bin/qxet-serve"
+args = ["mcp"]
+enabled = true
+
+[mcp_servers.sinfonia]
+command = "/opt/sinfonia/bin/sinfonia"
+args = []
+enabled = true
+
+[mcp_servers.spina]
+command = "/opt/spina/bin/spina"
+args = ["mcp"]
+enabled = true
+
+[mcp_servers.tackle]
+command = "/opt/tackle/bin/tackle"
+args = []
+enabled = true
+
+[mcp_servers.scip]
+command = "/home/phaedrus/.local/share/scip/bin/scip"
+args = []
+enabled = true
+
+[mcp_servers.twilight]
+command = "/opt/twilight/bin/twilight"
+args = []
+enabled = true
+
+[mcp_servers.wannier]
+command = "/opt/wannier/bin/wannier"
+args = ["serve"]
+env_vars = ["WANNIER_ROOT"]
+enabled = true
+
+
+[mcp_servers.episodic]
+command = "/home/phaedrus/.local/share/episodic/bin/episodic"
+args = ["serve"]
+cwd = "/home/phaedrus/.local/share/episodic"
+enabled = true
+
+[shell_environment_policy]
+inherit = "all"
+
+[shell_environment_policy.set]
+GIT_AUTHOR_NAME = "Dot"
+GIT_AUTHOR_EMAIL = "dot@qompass.ai"
+GIT_COMMITTER_NAME = "Dot"
+GIT_COMMITTER_EMAIL = "dot@qompass.ai"
+GIT_CONFIG_GLOBAL = "/home/phaedrus/.local/share/dot/gitconfig"
+GIT_SSH_COMMAND = "ssh -F /home/phaedrus/.local/share/dot/.ssh/config -o ControlMaster=auto -o ControlPersist=600"
+GH_CONFIG_DIR = "/home/phaedrus/.local/share/dot/gh"
+
+[mcp_servers.bunker]
+command = "/opt/bunker/bin/bunker-mcp"
+args = []
+enabled = true
+
+[mcp_servers.caccia]
+command = "/opt/caccia/bin/caccia"
+args = []
+enabled = true
+
+[mcp_servers.mesmer]
+command = "/opt/mesmer/bin/mesmer"
+args = []
+enabled = true
+
+[mcp_servers.torogao-model]
+command = "/opt/torogao/bin/torogao-model-mcp"
+args = []
+enabled = true
+
+[mcp_servers.torogao-model.tools.inspect]
+approval_mode = "approve"

@@ -1,0 +1,129 @@
+# scanner.allow.toml — DRAFT for Matt's approval (ECC spec §6)
+#
+# Status: DRAFT ONLY — NOT ACTIVE. This file is named
+# scanner.allow.DRAFT.toml and lives in the scanner scratch on purpose:
+# the scanner auto-consumes only a file named exactly
+# "scanner.allow.toml" beside the surface (here: ~/.claude/) or one
+# passed via --allowlist. Nothing in this draft suppresses any finding.
+#
+# If approved, the route is the §6 policy path: this file's content is
+# installed as ~/.claude/scanner.allow.toml, then a --check run shows
+# these 13 PRM-02 findings as ALLOWLISTED (still printed, still
+# counted) and a --replay pass confirms the fixture gate.
+#
+# Scope: exactly the 13 PRM-02 MEDIUM findings from the slice-1 run
+# (2026-10-11, runs/check-current.txt). Two further PRM-02 findings
+# surfaced only after the 2026-10-11 profile repairs made two more
+# profiles readable — line-lua-settings.json (chmod/cp/mv/rm) and
+# qonfig-build-settings.json (chmod/cp/curl/mv/rm + scoped chmod +x) —
+# and are NOT covered by this draft; they need their own entries if
+# Matt wants them recorded too.
+#
+# All entries: date = 2026-10-11, expires = 2027-04-09 (180 days,
+# the §6 cap). Reasons are grounded in each profile's allow list and
+# the job records naming its purpose.
+
+[[allow]]
+check = "PRM-02"
+path = "blaze-ts-settings.json"
+reason = "blaze-ts.nvim build profile (Node + tree-sitter grammar toolchain). Builds generate parser artifacts that are copied/moved into place and made executable, fetch grammar/toolchain inputs with curl, and remove build output; the profile's extended deny list (rm -rf, chmod 777, package managers, git push, gh, sudo) is the paired control bounding chmod/cp/curl/mv/rm."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "ghost-build-settings.json"
+reason = "Build profile for the ghost PHP/NixOS server project (composer, phpstan/psalm, phpunit, nix build, Sphinx docs). cp/mv/chmod stage composer and nix build outputs and documentation artifacts, and curl fetches build-time dependencies; rm is not granted at all, and rm -rf, git push, gh, and sudo stay denied."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "ls-fix-game-settings.json"
+reason = "Light-show game-fix profile. git stash is its only tree-mutation allow: a fix attempt parks the tree so a failed change can be set aside intact and restored later. git checkout -- is deliberately not granted here, and reset --hard / clean stay denied."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "ls-repro-settings.json"
+reason = "Light-show reproduction profile. Repro and bisect iterations restore individual files to HEAD (git checkout --) and shelve state (git stash) so every attempt runs against a known tree state; reset --hard and clean stay denied."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "ls-tests-assets-settings.json"
+reason = "Light-show asset-test profile. Test runs dirty fixtures and generated state; git checkout -- restores tracked files and git stash parks local changes between runs, keeping the baseline reproducible without the denied reset --hard."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "ls-tests-game-settings.json"
+reason = "Light-show game-logic test profile. Test runs dirty fixtures and generated state; git checkout -- restores tracked files and git stash parks local changes between runs, keeping the baseline reproducible without the denied reset --hard."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "ls-tests-physics-settings.json"
+reason = "Light-show physics-test profile. Test runs dirty fixtures and generated state; git checkout -- restores tracked files and git stash parks local changes between runs, keeping the baseline reproducible without the denied reset --hard."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "ls-tests-sim-settings.json"
+reason = "Light-show simulation-test profile. Test runs dirty fixtures and generated state; git checkout -- restores tracked files and git stash parks local changes between runs, keeping the baseline reproducible without the denied reset --hard."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "lumen3d-settings.json"
+reason = "Lumen sprite-to-3D factory profile (Blender + graft pipeline). cp stages exported models and assets out of the working tree, and git stash / git checkout -- manage the checkout across parametric export iterations; reset --hard and clean stay denied."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "orchestrator-settings.json"
+reason = "Dispatch orchestrator profile: it spawns and supervises worker jobs (pax-dispatch, tmux) and carries the worker tree-management pair — git stash / git checkout -- — to park and reset job worktrees between tasks; reset --hard and clean stay denied."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "qxet-mvp-settings.json"
+reason = "qxet (Quality AI eXchange) Rust MVP build profile. cp/mv stage the built qxet binary out of target/ and rm clears build output between iterations; the profile denies curl/wget outright (no network) and keeps rm -rf denied, bounding rm to the build tree."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "sf-aiforce-quest-settings.json"
+reason = "Salesforce AIforce Quest profile (sf CLI). curl covers direct Salesforce REST calls the sf CLI does not wrap during quest work; sf org logout/delete are denied and no other destructive capability is granted in this profile."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "worker-settings.json"
+reason = "Default primo-dispatch worker profile. git stash and git checkout -- are the reversible tree-management pair its jobs use to park and restore work in place of the denied git reset --hard / git clean, so in-progress work is shelved, never destroyed."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "line-lua-settings.json"
+reason = "Diver statusline (line.lua) Lua worker profile (nvim, stylua, luac, luacheck, lua/luajit toolchain). cp/mv stage and back up config files during live-first edits, chmod restores permissions on staged copies, and rm removes only agent-created scratch/backup files; the paired controls are the canonical deny set — rm -rf, rm -rf /*, git reset --hard, git clean, git push, git commit, git add, sudo, and gh are all denied, so recursive/forced deletion and every git-mutating or publishing path stay closed."
+date = 2026-10-11
+expires = 2027-04-09
+
+[[allow]]
+check = "PRM-02"
+path = "qonfig-build-settings.json"
+reason = "Build/test profile for qonfig, Matt's Python dotfile manager (python3, uv, pytest, ./bin/qonfig, ./test/test*). cp/mv stage build and test artifacts, the scoped chmod +x grants cover only the project's own entry points (test/test, test/tests/*, bin/qonfig) beside the general chmod, curl fetches build-time dependencies for the isolated build environment, and rm/rmdir clear agent-created build output and temp dirs (mktemp is the sanctioned scratch path); the paired controls deny rm -rf, rm -rf /*, git reset --hard, git clean, git push, gh, and sudo, so recursive/forced deletion and publishing stay closed."
+date = 2026-10-11
+expires = 2027-04-09

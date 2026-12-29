@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Glob", "Grep", "LS", "Edit", "Write",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)",
+      "Bash(wc:*)", "Bash(find:*)", "Bash(mkdir:*)", "Bash(cp:*)",
+      "Bash(mv:*)", "Bash(sha256sum:*)", "Bash(python3:*)",
+      "Bash(curl:*)", "Bash(git status:*)", "Bash(git diff:*)",
+      "Bash(git log:*)", "Bash(pax-focus:*)", "Bash(ruff:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)", "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(git push:*)", "Bash(gh:*)", "Bash(sudo:*)",
+      "Bash(systemctl:*)", "Bash(docker:*)", "Bash(podman:*)"
+    ]
+  }
+}

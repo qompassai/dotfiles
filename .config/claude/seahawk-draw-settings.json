@@ -1,0 +1,56 @@
+{
+ "permissions": {
+  "allow": [
+   "Read",
+   "Glob",
+   "Grep",
+   "LS",
+   "Edit",
+   "Write",
+   "Bash(ls:*)",
+   "Bash(cat:*)",
+   "Bash(head:*)",
+   "Bash(tail:*)",
+   "Bash(wc:*)",
+   "Bash(find:*)",
+   "Bash(rg:*)",
+   "Bash(command -v:*)",
+   "Bash(mkdir:*)",
+   "Bash(cp:*)",
+   "Bash(mv:*)",
+   "Bash(sha256sum:*)",
+   "Bash(python3:*)",
+   "Bash(bash:*)",
+   "Bash(Xvfb:*)",
+   "Bash(krita:*)",
+   "Bash(pgrep:*)",
+   "Bash(ps:*)",
+   "Bash(ss:*)",
+   "Bash(sleep:*)",
+   "Bash(timeout:*)",
+   "Bash(xdotool:*)",
+   "Bash(wmctrl:*)",
+   "Bash(file:*)",
+   "Bash(convert:*)",
+   "Bash(montage:*)",
+   "Bash(identify:*)",
+   "Bash(git status:*)",
+   "Bash(git log:*)",
+   "Bash(git diff:*)",
+   "Bash(date:*)",
+   "Bash(echo:*)"
+  ],
+  "deny": [
+   "Bash(rm -rf:*)",
+   "Bash(git reset --hard:*)",
+   "Bash(git clean:*)",
+   "Bash(git push:*)",
+   "Bash(gh:*)"
+  ],
+  "additionalDirectories": [
+   "/home/phaedrus/.local/share/pax/seahawk-drawn-anchor-20261126",
+   "/home/phaedrus/.local/share/pax/torogao-cast-reference"
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

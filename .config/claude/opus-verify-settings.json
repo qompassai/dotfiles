@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "permissions": {
+    "allow": [
+      "Read", "Glob", "Grep", "LS", "Write", "Edit",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)",
+      "Bash(find:*)", "Bash(rg:*)", "Bash(jq:*)", "Bash(sha256sum:*)", "Bash(md5sum:*)",
+      "Bash(cmp:*)", "Bash(diff:*)", "Bash(mkdir:*)", "Bash(cp:*)", "Bash(timeout:*)",
+      "Bash(time:*)", "Bash(date:*)", "Bash(command -v:*)", "Bash(nice:*)",
+      "Bash(git status:*)", "Bash(git log:*)", "Bash(git show:*)", "Bash(git diff:*)",
+      "Bash(git ls-tree:*)", "Bash(git ls-remote:*)", "Bash(git rev-parse:*)",
+      "Bash(git clone:*)", "Bash(git fetch:*)", "Bash(git checkout:*)",
+      "Bash(git merge-base:*)", "Bash(git cat-file:*)",
+      "Bash(cargo test:*)", "Bash(cargo build:*)", "Bash(cargo run:*)",
+      "Bash(/home/phaedrus/.local/share/pax/opus-verify-20261201/*)",
+      "Bash(python3:*)", "Bash(bash -n:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)", "Bash(git reset --hard:*)", "Bash(git clean:*)",
+      "Bash(git push:*)", "Bash(gh:*)"
+    ]
+  }
+}

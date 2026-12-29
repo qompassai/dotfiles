@@ -1,0 +1,109 @@
+# ~/.codex/worker.config.toml — Pax-dispatched worker profile (primo)
+#
+# Layered on top of config.toml when invoked with `codex exec -p worker`.
+# This profile exists for one purpose: non-interactive worker runs that Pax
+# (the orchestrator) dispatches, each inside an isolated git worktree.
+#
+# Why a profile instead of base-config values: Matt's interactive TUI use
+# keeps the safer on-request approvals; only headless worker runs — which
+# physically cannot answer a prompt — get the non-interactive policy.
+# CLI `-c` flags still override everything here per-invocation.
+#
+# Supervisor contract (the important part): the worker's final message is a
+# *claim*, not a result. Nothing the worker writes advances any real state
+# until Pax independently verifies it — build, tests, and Pax's own diff
+# review. The sandbox bounds what the worker *can* do; the gates bound what
+# its output *means*.
+
+# No TTY exists to answer approval prompts in `codex exec`, so prompting
+# policies would either hang or fail the run. "never" disables prompts;
+# the sandbox below remains the bounding mechanism. Residual risk, stated
+# plainly: commands run without asking, so the prompt must bound the task
+# (explicit worktree, explicit files, explicit done-criteria) — the
+# worktree isolation is the real containment, not this flag.
+approval_policy = "never"
+
+# The worker must write code to do its job. Until 2026-11-03 this profile
+# used workspace-write, which confines writes to the working root Pax
+# assigns with `-C` (or `--worktree`) and mounts `.git` read-only -- that
+# protection made worktree creation, branch/ref writes, and commits
+# impossible for this lane no matter what writable_roots said (proven by
+# the 2026-11-03 profile smoke). D-854 (Owner, 2026-11-03 21:14 PST):
+# Codex gets the same auth and privileges as Pax -- `danger-full-access`,
+# no sandbox. Capability is not authorization: the standing disciplines
+# still bind every dispatch (no push without a brief naming it, never
+# force-push, Pax verifies before anything counts as done).
+sandbox_mode = "danger-full-access"
+
+# Stage-0 focus protocol: every dispatched worker must write pax-focus
+# preflight/uptake events, and Pax reads worker reports from one shared
+# root. Both were read-only under bare workspace-write, which made codex
+# workers self-block at uptake (found 2026-10-20, phlow-schedule-s1).
+# 2026-11-03 (D-850 fleet tag-in follow-up): PHLOW S2 proved the two-root
+# list too narrow for the work actually dispatched -- worktree creation
+# under ~/.local/share/pax, user-level installs into ~/.local/bin, and
+# pixi caches (~/.cache/rattler, named in the S2 checkpoint report) all
+# sat outside it; ~/worker-reports also did not exist as a directory,
+# which silently voided that root inside the sandbox. Roots widened to
+# the dispatch surface; sandbox mode and approval policy unchanged at
+# that step. Under D-854's danger-full-access the roots list below is
+# inert -- kept as the workspace-write era's record and as the fallback
+# set if the mode is ever reverted.
+[sandbox_workspace_write]
+writable_roots = ["/home/phaedrus/.cache/rattler", "/home/phaedrus/.claude/focus", "/home/phaedrus/.local/bin", "/home/phaedrus/.local/share/pax", "/home/phaedrus/worker-reports"]
+
+[mcp_servers.theodolite]
+command = "/home/phaedrus/.local/bin/theodolite"
+args = ["--config", "/home/phaedrus/.local/share/theodolite/bridge.toml"]
+
+[mcp_servers.bloch]
+command = "/home/phaedrus/.cargo/bin/bloch"
+args = ["serve"]
+
+[mcp_servers.broadside]
+command = "/home/phaedrus/.cargo/bin/broadside-mcp"
+args = []
+
+[mcp_servers.eigenstyle]
+command = "/home/phaedrus/.local/share/pax/mcpb-stage-1.0/eigenstyle/eigenstyle"
+args = []
+
+[mcp_servers.fathom]
+command = "/home/phaedrus/.GH/Qompass/fathom/target/release/fathom"
+args = ["serve", "--profile", "full"]
+
+[mcp_servers.lumen]
+command = "/home/phaedrus/.local/bin/lumen"
+args = []
+
+[mcp_servers.lupin]
+command = "/home/phaedrus/.local/share/pax/mcpb-stage-1.0/lupin/lupin"
+args = []
+
+[mcp_servers.periscope]
+command = "/home/phaedrus/.local/bin/periscope"
+args = []
+
+[mcp_servers.phaedrus]
+command = "/home/phaedrus/.cargo/bin/phaedrus"
+args = []
+
+[mcp_servers.phlow]
+command = "/home/phaedrus/.local/bin/phlow"
+args = ["serve"]
+
+[mcp_servers.phlow.env]
+PHLOW_BLOCH_LEASES_FILE = "/home/phaedrus/.local/state/bloch/leases.txt"
+PHLOW_BLOCH_ROOTS = "/home/phaedrus/.GH/Qompass/99-1:/home/phaedrus/.GH/Qompass/Apple:/home/phaedrus/.GH/Qompass/Arch:/home/phaedrus/.GH/Qompass/Azimuth:/home/phaedrus/.GH/Qompass/Blobs:/home/phaedrus/.GH/Qompass/BlueTeam:/home/phaedrus/.GH/Qompass/C:/home/phaedrus/.GH/Qompass/C++:/home/phaedrus/.GH/Qompass/CSS:/home/phaedrus/.GH/Qompass/DNS:/home/phaedrus/.GH/Qompass/Diver:/home/phaedrus/.GH/Qompass/Docs:/home/phaedrus/.GH/Qompass/DotNET:/home/phaedrus/.GH/Qompass/Dotfiles:/home/phaedrus/.GH/Qompass/ECC:/home/phaedrus/.GH/Qompass/Einstein-GPT-for-Developers:/home/phaedrus/.GH/Qompass/Go:/home/phaedrus/.GH/Qompass/Haskell:/home/phaedrus/.GH/Qompass/HelpDesk:/home/phaedrus/.GH/Qompass/Html:/home/phaedrus/.GH/Qompass/Intel:/home/phaedrus/.GH/Qompass/Itchio:/home/phaedrus/.GH/Qompass/JS:/home/phaedrus/.GH/Qompass/JSON:/home/phaedrus/.GH/Qompass/Java:/home/phaedrus/.GH/Qompass/KO:/home/phaedrus/.GH/Qompass/Kotlin:/home/phaedrus/.GH/Qompass/Latex:/home/phaedrus/.GH/Qompass/License:/home/phaedrus/.GH/Qompass/LightShow:/home/phaedrus/.GH/Qompass/Lua:/home/phaedrus/.GH/Qompass/MariaDB:/home/phaedrus/.GH/Qompass/Markdown:/home/phaedrus/.GH/Qompass/Mojo:/home/phaedrus/.GH/Qompass/MySQL:/home/phaedrus/.GH/Qompass/NUR:/home/phaedrus/.GH/Qompass/Neomutt:/home/phaedrus/.GH/Qompass/Network:/home/phaedrus/.GH/Qompass/Nginx:/home/phaedrus/.GH/Qompass/NixOS:/home/phaedrus/.GH/Qompass/OpenChatCut:/home/phaedrus/.GH/Qompass/PHP:/home/phaedrus/.GH/Qompass/Python:/home/phaedrus/.GH/Qompass/QPG:/home/phaedrus/.GH/Qompass/Qernel:/home/phaedrus/.GH/Qompass/Qonfig:/home/phaedrus/.GH/Qompass/Radar:/home/phaedrus/.GH/Qompass/RedTeam:/home/phaedrus/.GH/Qompass/Rings:/home/phaedrus/.GH/Qompass/Rust:/home/phaedrus/.GH/Qompass/SVG:/home/phaedrus/.GH/Qompass/Salesforce:/home/phaedrus/.GH/Qompass/Scala:/home/phaedrus/.GH/Qompass/Shell:/home/phaedrus/.GH/Qompass/TKO:/home/phaedrus/.GH/Qompass/Templates:/home/phaedrus/.GH/Qompass/Tor:/home/phaedrus/.GH/Qompass/TuxType:/home/phaedrus/.GH/Qompass/Unreal:/home/phaedrus/.GH/Qompass/Vulkan:/home/phaedrus/.GH/Qompass/Wasm:/home/phaedrus/.GH/Qompass/YAML:/home/phaedrus/.GH/Qompass/Zig:/home/phaedrus/.GH/Qompass/adns:/home/phaedrus/.GH/Qompass/arete:/home/phaedrus/.GH/Qompass/assay:/home/phaedrus/.GH/Qompass/atelier:/home/phaedrus/.GH/Qompass/bacchetta:/home/phaedrus/.GH/Qompass/beacon:/home/phaedrus/.GH/Qompass/beckett:/home/phaedrus/.GH/Qompass/blaze-ts.nvim:/home/phaedrus/.GH/Qompass/blaze.nvim:/home/phaedrus/.GH/Qompass/blender-gate:/home/phaedrus/.GH/Qompass/bloch:/home/phaedrus/.GH/Qompass/brightwork:/home/phaedrus/.GH/Qompass/broadside:/home/phaedrus/.GH/Qompass/buccaneer:/home/phaedrus/.GH/Qompass/bunker:/home/phaedrus/.GH/Qompass/bunker-artifact-wt:/home/phaedrus/.GH/Qompass/bunker-followons:/home/phaedrus/.GH/Qompass/bunker-signing-tranche:/home/phaedrus/.GH/Qompass/canon-lock:/home/phaedrus/.GH/Qompass/cartone:/home/phaedrus/.GH/Qompass/current:/home/phaedrus/.GH/Qompass/demo-repository:/home/phaedrus/.GH/Qompass/donate:/home/phaedrus/.GH/Qompass/eigenstyle:/home/phaedrus/.GH/Qompass/fathom:/home/phaedrus/.GH/Qompass/fieldsnek:/home/phaedrus/.GH/Qompass/ghost:/home/phaedrus/.GH/Qompass/glass:/home/phaedrus/.GH/Qompass/gunsmith:/home/phaedrus/.GH/Qompass/hackerone:/home/phaedrus/.GH/Qompass/hearth:/home/phaedrus/.GH/Qompass/hyperframes:/home/phaedrus/.GH/Qompass/hyprlua:/home/phaedrus/.GH/Qompass/itchpack:/home/phaedrus/.GH/Qompass/k8s:/home/phaedrus/.GH/Qompass/kintsugi:/home/phaedrus/.GH/Qompass/koka:/home/phaedrus/.GH/Qompass/license:/home/phaedrus/.GH/Qompass/linux:/home/phaedrus/.GH/Qompass/luamake:/home/phaedrus/.GH/Qompass/luarocks:/home/phaedrus/.GH/Qompass/lumen:/home/phaedrus/.GH/Qompass/lumen-pen3:/home/phaedrus/.GH/Qompass/lupin:/home/phaedrus/.GH/Qompass/maglia:/home/phaedrus/.GH/Qompass/majorana:/home/phaedrus/.GH/Qompass/mariadb:/home/phaedrus/.GH/Qompass/meister:/home/phaedrus/.GH/Qompass/moonwalk:/home/phaedrus/.GH/Qompass/mysql:/home/phaedrus/.GH/Qompass/neomutt:/home/phaedrus/.GH/Qompass/nginx:/home/phaedrus/.GH/Qompass/niflheim:/home/phaedrus/.GH/Qompass/nix:/home/phaedrus/.GH/Qompass/nur-packages:/home/phaedrus/.GH/Qompass/nuxtjs:/home/phaedrus/.GH/Qompass/nvdriver:/home/phaedrus/.GH/Qompass/ontrack:/home/phaedrus/.GH/Qompass/overrule:/home/phaedrus/.GH/Qompass/periscope:/home/phaedrus/.GH/Qompass/phaedrus:/home/phaedrus/.GH/Qompass/phlow:/home/phaedrus/.GH/Qompass/pratique:/home/phaedrus/.GH/Qompass/progress:/home/phaedrus/.GH/Qompass/pub_template:/home/phaedrus/.GH/Qompass/qai-github-mirror:/home/phaedrus/.GH/Qompass/qjp:/home/phaedrus/.GH/Qompass/qluv:/home/phaedrus/.GH/Qompass/qompass-hold:/home/phaedrus/.GH/Qompass/qompass.ai:/home/phaedrus/.GH/Qompass/qompass.ai-fn3d:/home/phaedrus/.GH/Qompass/qompassai.github.io:/home/phaedrus/.GH/Qompass/qudaz:/home/phaedrus/.GH/Qompass/qudit:/home/phaedrus/.GH/Qompass/qxet:/home/phaedrus/.GH/Qompass/qxet-capdoc-20261211:/home/phaedrus/.GH/Qompass/r4r:/home/phaedrus/.GH/Qompass/rose:/home/phaedrus/.GH/Qompass/rose-fit-tune:/home/phaedrus/.GH/Qompass/rose-ops-console:/home/phaedrus/.GH/Qompass/rose.nvim:/home/phaedrus/.GH/Qompass/roseui:/home/phaedrus/.GH/Qompass/schisma:/home/phaedrus/.GH/Qompass/school:/home/phaedrus/.GH/Qompass/scip:/home/phaedrus/.GH/Qompass/seahawk:/home/phaedrus/.GH/Qompass/sf-mcp:/home/phaedrus/.GH/Qompass/sherpadoc:/home/phaedrus/.GH/Qompass/sherpats:/home/phaedrus/.GH/Qompass/signet:/home/phaedrus/.GH/Qompass/sincera:/home/phaedrus/.GH/Qompass/sinfonia:/home/phaedrus/.GH/Qompass/slipway:/home/phaedrus/.GH/Qompass/smolrose.nvim:/home/phaedrus/.GH/Qompass/soundings:/home/phaedrus/.GH/Qompass/spina:/home/phaedrus/.GH/Qompass/sprite-tools:/home/phaedrus/.GH/Qompass/tackle:/home/phaedrus/.GH/Qompass/tessitura:/home/phaedrus/.GH/Qompass/theodolite:/home/phaedrus/.GH/Qompass/turbo:/home/phaedrus/.GH/Qompass/twilight:/home/phaedrus/.GH/Qompass/verse-ls:/home/phaedrus/.GH/Qompass/versemend:/home/phaedrus/.GH/Qompass/volta:/home/phaedrus/.GH/Qompass/vongola:/home/phaedrus/.GH/Qompass/vulkan:/home/phaedrus/.GH/Qompass/wannier:/home/phaedrus/.GH/Qompass/wannier-flake-wt:/home/phaedrus/.GH/Qompass/weft:/home/phaedrus/.GH/NTRanch/Hands-On:/home/phaedrus/.GH/NTRanch/MoonDeep:/home/phaedrus/.GH/NTRanch/NTRanch:/home/phaedrus/.GH/NTRanch/Strobe:/home/phaedrus/.GH/NTRanch/ache:/home/phaedrus/.GH/NTRanch/ache-g5:/home/phaedrus/.GH/NTRanch/adult-audio-research-20261026:/home/phaedrus/.GH/NTRanch/afterhours:/home/phaedrus/.GH/NTRanch/apostate:/home/phaedrus/.GH/NTRanch/ardor:/home/phaedrus/.GH/NTRanch/bespoke:/home/phaedrus/.GH/NTRanch/blushline:/home/phaedrus/.GH/NTRanch/boudoir:/home/phaedrus/.GH/NTRanch/boudoir-flake-wt:/home/phaedrus/.GH/NTRanch/boudoir-g2:/home/phaedrus/.GH/NTRanch/boudoir-g3:/home/phaedrus/.GH/NTRanch/boudoir-g4:/home/phaedrus/.GH/NTRanch/build:/home/phaedrus/.GH/NTRanch/by-heart:/home/phaedrus/.GH/NTRanch/creamery:/home/phaedrus/.GH/NTRanch/crescendo:/home/phaedrus/.GH/NTRanch/desperado:/home/phaedrus/.GH/NTRanch/desperado-artfix-wt:/home/phaedrus/.GH/NTRanch/desperado-canon-wt:/home/phaedrus/.GH/NTRanch/desperado-midnight:/home/phaedrus/.GH/NTRanch/duenna:/home/phaedrus/.GH/NTRanch/exposure:/home/phaedrus/.GH/NTRanch/fathom:/home/phaedrus/.GH/NTRanch/game_templates:/home/phaedrus/.GH/NTRanch/handfast:/home/phaedrus/.GH/NTRanch/hypno-rhythm:/home/phaedrus/.GH/NTRanch/hypnosis-card:/home/phaedrus/.GH/NTRanch/hypnosis2:/home/phaedrus/.GH/NTRanch/idle-hands:/home/phaedrus/.GH/NTRanch/kotama:/home/phaedrus/.GH/NTRanch/listening-room:/home/phaedrus/.GH/NTRanch/magic-coin:/home/phaedrus/.GH/NTRanch/mesmer:/home/phaedrus/.GH/NTRanch/milk-factory:/home/phaedrus/.GH/NTRanch/milkmaid:/home/phaedrus/.GH/NTRanch/mind-fall:/home/phaedrus/.GH/NTRanch/modification-app:/home/phaedrus/.GH/NTRanch/neemu:/home/phaedrus/.GH/NTRanch/netorare:/home/phaedrus/.GH/NTRanch/niflheim:/home/phaedrus/.GH/NTRanch/night-school:/home/phaedrus/.GH/NTRanch/ntr-corpus:/home/phaedrus/.GH/NTRanch/ntr-corpus-registry:/home/phaedrus/.GH/NTRanch/page-templates:/home/phaedrus/.GH/NTRanch/phorge:/home/phaedrus/.GH/NTRanch/quartermaster:/home/phaedrus/.GH/NTRanch/redlight:/home/phaedrus/.GH/NTRanch/roseford:/home/phaedrus/.GH/NTRanch/second-wave:/home/phaedrus/.GH/NTRanch/standard-issue:/home/phaedrus/.GH/NTRanch/time-stop:/home/phaedrus/.GH/NTRanch/torogao:/home/phaedrus/.GH/NTRanch/torogao-land:/home/phaedrus/.GH/NTRanch/torogao-pen3:/home/phaedrus/.GH/NTRanch/torogao-pen3rev:/home/phaedrus/.GH/NTRanch/torogao-scene3d-20261211:/home/phaedrus/.GH/NTRanch/torori:/home/phaedrus/.GH/NTRanch/torori-diet-wt:/home/phaedrus/.GH/NTRanch/torori-landing-20261211-wt:/home/phaedrus/.GH/NTRanch/trancefall:/home/phaedrus/.GH/NTRanch/versemend:/home/phaedrus/.GH/NTRanch/where-she-asks-to-fall:/home/phaedrus/.GH/NTRanch/withheld:/home/phaedrus/.local/share/bloch/lane-records"
+
+[mcp_servers.seahawk]
+command = "/home/phaedrus/.local/bin/seahawk"
+args = ["/home/phaedrus/.config/seahawk/seahawk.toml", "--profile", "full"]
+
+[mcp_servers.slipway]
+command = "/home/phaedrus/.local/share/pax/mcpb-stage-1.0/slipway/slipway"
+args = ["--config", "/home/phaedrus/.local/share/pax/mcpb-stage-1.0/slipway/config.toml"]
+
+[mcp_servers.vongola]
+command = "/home/phaedrus/.local/bin/vongola-mcp"
+args = []

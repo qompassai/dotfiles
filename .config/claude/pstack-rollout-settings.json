@@ -1,0 +1,64 @@
+{
+ "permissions": {
+  "allow": [
+   "Read",
+   "Glob",
+   "Grep",
+   "LS",
+   "Edit",
+   "Write",
+   "Bash(ls:*)",
+   "Bash(cat:*)",
+   "Bash(head:*)",
+   "Bash(tail:*)",
+   "Bash(wc:*)",
+   "Bash(find:*)",
+   "Bash(rg:*)",
+   "Bash(command -v:*)",
+   "Bash(sleep:*)",
+   "Bash(mkdir:*)",
+   "Bash(cp:*)",
+   "Bash(mv:*)",
+   "Bash(chmod:*)",
+   "Bash(python3:*)",
+   "Bash(tmux:*)",
+   "Bash(script:*)",
+   "Bash(ffmpeg:*)",
+   "Bash(ffprobe:*)",
+   "Bash(sha256sum:*)",
+   "Bash(jq:*)",
+   "Bash(date:*)",
+   "Bash(timeout:*)",
+   "Bash(tee:*)",
+   "Bash(diff:*)",
+   "Bash(git status:*)",
+   "Bash(git diff:*)",
+   "Bash(git log:*)",
+   "Bash(git show:*)",
+   "Bash(/home/phaedrus/.local/share/pax/heavy-broker/run_brokered.sh:*)",
+   "Bash(/home/phaedrus/.local/share/pax/heavy-broker/primo-heavy-broker.sh:*)",
+   "Bash(/home/phaedrus/.local/bin/phlow:*)",
+   "Bash(phlow:*)",
+   "mcp__gunsmith",
+   "mcp__ardor",
+   "mcp__bloch",
+   "mcp__bespoke"
+  ],
+  "deny": [
+   "Bash(rm -rf:*)",
+   "Bash(git reset --hard:*)",
+   "Bash(git clean:*)",
+   "Bash(git push:*)",
+   "Bash(gh:*)"
+  ],
+  "additionalDirectories": [
+   "/home/phaedrus/.local/share/skills",
+   "/home/phaedrus/.local/share/pax/pstack-rollout-20261221/claims",
+   "/home/phaedrus/.local/share/pax/heavy-broker"
+  ]
+ },
+ "model": "claude-opus-5-5",
+ "enabledPlugins": {
+  "claude-mem@thedotmack": false
+ }
+}

@@ -1,0 +1,1 @@
+{"permissions":{"allow":["Read","Glob","Grep","LS","Edit","Write","Bash(ls:*)","Bash(cat:*)","Bash(head:*)","Bash(tail:*)","Bash(wc:*)","Bash(find:*)","Bash(rg:*)","Bash(command -v:*)","Bash(python3:*)","Bash(/usr/bin/aseprite:*)"],"deny":["Bash(rm -rf:*)","Bash(git reset --hard:*)","Bash(git clean:*)","Bash(git push:*)","Bash(gh:*)"]}}

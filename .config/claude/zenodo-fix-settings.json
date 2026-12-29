@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "LS",
+      "Edit",
+      "Write",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)",
+      "Bash(rg:*)",
+      "Bash(command -v:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git diff --cached:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git stash:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout --:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git fetch:*)",
+      "Bash(git pull --ff-only:*)",
+      "Bash(git clone:*)",
+      "Bash(git ls-remote:*)",
+      "Bash(git push:*)",
+      "Bash(jq:*)",
+      "Bash(python3:*)",
+      "Bash(cp:*)",
+      "Bash(diff:*)",
+      "Bash(bash -n:*)",
+      "mcp__rustgraph",
+      "mcp__rustgraph__*",
+      "mcp__nvidia-cuda-docs",
+      "mcp__nvidia-cuda-docs__*"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(gh:*)"
+    ]
+  }
+}

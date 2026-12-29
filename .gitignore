@@ -3,3 +3,9 @@ texput.log
 
 # bash: local credentials (migrating to pass) - never commit
 .config/bash/conf.d/secrets.sh
+
+# agent credential stores (migrating to pass) - never commit
+.config/claude/.credentials.json
+.codex/auth.json
+.opencode/oc-codex-multi-auth-accounts.json
+.config/opencode/service.json
