@@ -1,5 +1,27 @@
 # Changelog
 
+## 2027-01-01 — Scrub of credential-shaped material; history rewritten
+
+Owner ruling 2027-01-01 (scrub-and-rotate commission). A secrets census
+found plaintext credential-shaped material in pre-2026 configs. Every
+value was classified by form, format, and hash evidence: the vaultwarden,
+invoiceninja, and borgwarehouse env values and the PPP secret proved to
+be placeholder-form text; the pgAdmin Trust Tokens store held no tokens;
+the kernel entry-token is an identifier, not a credential. Two items
+stayed indeterminate and are named in the commission record for rotation
+if their services are ever deployed (DRBL auto-login passwords,
+Invoice Ninja's PhantomJS key).
+
+In the tree: those env values and the DRBL passwords now carry
+PASTE-YOUR-...-HERE placeholders per this repo's convention. Removed
+from the tree: `.config/pgadmin4/Trust Tokens` (and its journal),
+`.config/ppp/pap-secrets`, `.config/kernel/entry-token`, and
+`.config/webapps/invoiceninja/config.env`. History was rewritten across
+all refs so no commit carries the material, and force-pushed under the
+same ruling. Real secrets belong in the password store, never in this
+repo.
+
+
 ## 2026-09-28 — Exhaustive configs for 18 apps missing from dotfiles
 
 Source: the 2026-09-27 inventory of `/etc` directories on primo with no
