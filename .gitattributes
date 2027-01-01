@@ -1,0 +1,35 @@
+# Line-ending discipline: LF everywhere in the repo.
+* text=auto eol=lf
+*.sh text eol=lf
+*.fish text eol=lf
+*.lua text eol=lf
+
+# Binary marks — the binary formats this tree actually carries.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.gz binary
+*.zip binary
+*.jar binary
+*.sqlite binary
+*.sqlite3 binary
+*.lmdb binary
+*.db binary
+*.bin binary
+*.dat binary
+*.exe binary
+
+# SVG is XML text, not a binary asset.
+*.svg text
+
+# Export: archive exports skip repo-process files.
+.github export-ignore
+.changeset export-ignore
+
+# Linguist: third-party distributions and documentation are
+# not this repo's own code statistics.
+.config/ant/** linguist-vendored
+docs/** linguist-documentation

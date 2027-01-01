@@ -389,3 +389,14 @@ Where:
 This project is licensed under the [Apache License, Version 2.0](./LICENSE).
 
 Vendored third-party components in this repository remain under their own licences, as noted in their respective directories.
+
+## Agent-facing layout
+
+This repo follows the MCP Repo Checklist as its repo standard.
+Agent instructions of record: `AGENTS.md` (Claude Code view:
+`CLAUDE.md`). Agent continuity lives in `.agents/memory/`
+(INDEX.md and current.md are the session-start reads), the
+forward plan in `.agents/roadmap.md`, work in flight in
+`.agents/lane/`, and skills in `.agents/skills/` (canonical;
+`.claude/skills/` is its slotsync-generated copy). The
+adoption record is `docs/REPO-STANDARD.md`.
